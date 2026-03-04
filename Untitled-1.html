@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới thiệu bản thân - Về Tôi</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:sans-serif;color:#333;}
+        header{background:#667eea;color:#fff;padding:1rem;text-align:center;}
+        nav ul{list-style:none;display:flex;gap:1rem;justify-content:center;}
+        nav a{color:#fff;text-decoration:none;}
+        .container{padding:2rem;}
+        .section{display:none;}
+        .section.active{display:block;}
+        h1,h2,h3,a{color:#667eea;}
+    </style>
+    
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Giới thiệu bản thân</div>
+            <ul>
+                <li><a href="#" onclick="showSection('home')">Trang Chủ</a></li>
+                <li><a href="#" onclick="showSection('about')">Về Tôi</a></li>
+                <li><a href="#" onclick="showSection('social')">Liên Kết</a></li>
+                <li><a href="#" onclick="showSection('contact')">Liên Hệ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Mục home -->
+        <section class="section active" id="home">
+            <div class="home-content">
+                <img src="Screenshot 2026-03-04 211757.png" alt="Profile" class="profile-image">
+                <h1>Xin Chào! 👋</h1>
+                <p>Đây là trang cá nhân của tôi</p>
+            </div>
+        </section>
+
+        <!-- Mục about -->
+        <section class="section" id="about">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Về Tôi</h2>
+                    <p>Xin chào, tôi là Nguyễn Hoàng Phúc. Là sinh viên Học viện Nông Nghiệp Việt Nam, hay còn được biết với cái tên VNUA</p>
+                    <p>Tôi có đam mê với Code và luôn cố gắng để phát triển kỹ năng của mình.</p>
+                    <p>Ngoài công việc, tôi yêu thích lướt web và khám phá những điều mới mẻ trên internet.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Liên kết -->
+        <section class="section" id="social">
+            <div class="social-links">
+                <h2>Kết Nối Với Tôi</h2>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/phucc2k4" title="Facebook" target="_blank">Facebook</a>
+                    <a href="https://www.instagram.com/hoangphuc105/" title="Instagram" target="_blank">📷Instagram</a>
+                    <a href="https://github.com/PhucCoding" title="GitHub" target="_blank">@GitHub</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section" id="contact">
+            <h2>Liên Hệ Tôi</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>📞 Thông Tin Liên Hệ</h3>
+                    <div class="contact-item">
+                        <label>Điện Thoại:</label>
+                        <p><a href="tel:0888073655">0888073655</a></p>
+                    </div>
+                    <div class="contact-item">
+                        <label>Email:</label>
+                        <p><a href="mailto:gameminh633@gmail.com">gameminh633@gmail.com</a></p>
+                    </div>
+                    <div class="contact-item">
+                        <label>Địa Chỉ:</label>
+                        <p>VNUA, Hà Nội, Việt Nam</p>
+                    </div>
+                </div>
+                <div class="contact-info">
+                    <h3>📧 Gửi Tin Nhắn</h3>
+                    <form action="process.php" method="POST">
+                        <div class="contact-item">
+                            <input type="text" name="name" placeholder="Tên của bạn" required>
+                        </div>
+                        <div class="contact-item">
+                            <input type="email" name="email" placeholder="Email của bạn" required>
+                        </div>
+                        <div class="contact-item">
+                            <textarea name="message" placeholder="Tin nhắn của bạn" rows="4" required></textarea>
+                        </div>
+                        <button type="submit">Gửi</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+ 
+
+    <script>
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
